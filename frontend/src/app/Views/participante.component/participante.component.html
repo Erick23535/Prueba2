@@ -1,0 +1,22 @@
+<h2>Lista de Participantes</h2>
+
+<form (ngSubmit)="agregarParticipante()">
+  <input placeholder="Nombre" [(ngModel)]="nuevoParticipante.nombre" name="nombre" required />
+  <input placeholder="Apellido" [(ngModel)]="nuevoParticipante.apellido" name="apellido" required />
+  <input placeholder="Email" [(ngModel)]="nuevoParticipante.email" name="email" required />
+  <input placeholder="Teléfono" [(ngModel)]="nuevoParticipante.telefono" name="telefono" />
+
+  <button type="submit">Agregar</button>
+</form>
+
+<ul>
+  <li *ngFor="let p of participantes">
+    {{ p.nombre }} {{ p.apellido }} - {{ p.email }} - {{ p.telefono }}
+    <button type="button" class="btn-lista" (click)="eliminarParticipante(p.participanteId)">Eliminar</button>
+  </li>
+</ul>
+
+
+
+
+

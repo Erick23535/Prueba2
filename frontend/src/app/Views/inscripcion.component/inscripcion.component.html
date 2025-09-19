@@ -1,0 +1,40 @@
+<h2>Lista de Inscripciones</h2>
+
+<form (ngSubmit)="agregarInscripcion()">
+  <select [(ngModel)]="nuevaInscripcion.eventoId" name="eventoId" required>
+    <option value="0" disabled>Seleccione un evento</option>
+    <option *ngFor="let e of eventos" [value]="e.eventoId">{{ e.nombre }}</option>
+  </select>
+
+  <select [(ngModel)]="nuevaInscripcion.participanteId" name="participanteId" required>
+    <option value="0" disabled>Seleccione un participante</option>
+    <option *ngFor="let p of participantes" [value]="p.participanteId">
+      {{ p.nombre }} {{ p.apellido }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="nuevaInscripcion.estado" name="estado">
+    <option value="Pendiente">Pendiente</option>
+    <option value="Confirmado">Confirmado</option>
+    <option value="Cancelado">Cancelado</option>
+  </select>
+
+  <button type="submit">Agregar</button>
+</form>
+
+<ul>
+  <li *ngFor="let ins of inscripciones">
+    Evento: {{ obtenerNombreEvento(ins.eventoId) }} |
+    Participante: {{ obtenerNombreParticipante(ins.participanteId) }} |
+    Estado: {{ ins.estado }} |
+    Fecha: {{ ins.fechaInscripcion | date:'short' }}
+    <button type="button" class="btn-lista" (click)="eliminarInscripcion(ins.inscripcionId)">Eliminar</button>
+  </li>
+</ul>
+
+
+
+
+
+
+

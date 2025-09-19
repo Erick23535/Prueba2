@@ -1,0 +1,26 @@
+<h1>Gestión de Eventos Deportivos</h1>
+
+<nav>
+  <button (click)="toggleEventos()">Eventos</button>
+  <button (click)="toggleParticipantes()">Participantes</button>
+  <button (click)="toggleInscripciones()">Inscripciones</button>
+</nav>
+
+<hr />
+
+<div *ngIf="mostrarEventos">
+  <app-evento></app-evento>
+</div>
+
+<div *ngIf="mostrarParticipantes">
+  <app-participante></app-participante>
+</div>
+
+<div *ngIf="mostrarInscripciones">
+  <app-inscripcion></app-inscripcion>
+</div>
+
+
+
+
+

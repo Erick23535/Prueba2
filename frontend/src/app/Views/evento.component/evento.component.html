@@ -1,0 +1,23 @@
+<h2>Lista de Eventos</h2>
+
+<form (ngSubmit)="agregar()">
+  <input placeholder="Nombre" [(ngModel)]="nuevoEvento.nombre" name="nombre" required />
+  <input type="date" [(ngModel)]="nuevoEvento.fecha" name="fecha" required />
+  <input placeholder="Ubicación" [(ngModel)]="nuevoEvento.ubicacion" name="ubicacion" required />
+  <input placeholder="Descripción" [(ngModel)]="nuevoEvento.descripcion" name="descripcion" />
+  <button type="submit">Agregar</button>
+</form>
+
+<ul>
+  <li *ngFor="let evento of eventos">
+    <span>{{ evento.nombre }} - {{ evento.fecha | date }} - {{ evento.ubicacion }}</span>
+    <button (click)="eliminarEvento(evento.eventoId)" class="btn-lista">Eliminar</button>
+  </li>
+</ul>
+
+
+
+
+
+
+
